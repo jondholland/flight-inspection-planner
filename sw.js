@@ -1,5 +1,5 @@
 // Saves the whole app on the phone. Tries for the newest copy first, then uses the saved one.
-const C='atc-10a3c16a3b',F=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-512.png'];
+const C='atc-31596e0ace',F=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('atc-')&&x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
