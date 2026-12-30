@@ -1,5 +1,5 @@
 // Saves the whole app on the phone. Tries for the newest copy first, then uses the saved one.
-const C='atc-582fd287cd',F=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-512.png'];
+const C='atc-44d05f581a',F=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-512.png'];
 // the PDF reader is big and never changes, so it is kept apart and fetched once, in the background
 const R='pdfr-4.10.38',G=['./pdfread-4.10.38.js','./pdfread-worker-4.10.38.js'];
 const reader=()=>caches.open(R).then(async c=>{for(const g of G)if(!await c.match(g))await c.add(g)}).catch(()=>{});
